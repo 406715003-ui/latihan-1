@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Konsonan Bahasa Melayu Rumi</title>
+<style>
+  :root{
+    --sun: #FFC93C;
+    --papaya: #FF8A5B;
+    --leaf: #3CB878;
+    --leaf-dark: #1E8E5A;
+    --sky: #4AC3E0;
+    --berry: #E8567C;
+    --cream: #FFF8EC;
+    --ink: #2B3A3A;
+    --card: #FFFFFF;
+    --shadow: rgba(43,58,58,0.18);
+    --radius: 26px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family: 'Baloo 2','Chonburi','Trebuchet MS',sans-serif;
+    background:
+      radial-gradient(circle at 12% 8%, #FFE7A8 0%, transparent 40%),
+      radial-gradient(circle at 88% 15%, #BDEBD9 0%, transparent 45%),
+      radial-gradient(circle at 20% 90%, #FFD3D3 0%, transparent 40%),
+      var(--cream);
+    color:var(--ink);
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:20px 14px 100px;
+  }
+  @font-face{
+    font-family:'Baloo 2';
+    src:local('Arial Rounded MT Bold');
+  }
+  .wrap{
+    width:100%;
+    max-width:520px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    flex:1;
+  }
+  .badge{
+    background:var(--leaf);
+    color:#fff;
+    font-weight:800;
+    padding:6px 18px;
+    border-radius:999px;
+    font-size:13px;
+    letter-spacing:.5px;
+    margin-bottom:10px;
+    box-shadow:0 4px 0 var(--leaf-dark);
+  }
+  h1{
+    font-size:28px;
+    text-align:center;
+    margin:4px 0 2px;
+    color:var(--ink);
+  }
+  h1 span{color:var(--berry);}
+  .subtitle{
+    text-align:center;
+    color:#5b6a6a;
+    font-size:15px;
+    margin-bottom:18px;
+  }
+  .card{
+    background:var(--card);
+    border-radius:var(--radius);
+    box-shadow:0 12px 0 var(--shadow), 0 18px 30px rgba(43,58,58,0.12);
+    padding:28px 22px;
+    width:100%;
+    position:relative;
+    overflow:hidden;
+  }
+  .card::before{
+    content:"";
+    position:absolute;
+    top:-40px; right:-40px;
+    width:120px;height:120px;
+    background:var(--sun);
+    opacity:.18;
+    border-radius:50%;
+  }
+  /* ---------- START SCREEN ---------- */
+  .start-icon{
+    font-size:64px;
+    text-align:center;
+    margin-bottom:6px;
+  }
+  label.field-label{
+    display:block;
+    font-weight:700;
+    margin:18px 0 8px;
+    color:var(--ink);
+  }
+  input#studentName{
+    width:100%;
+    padding:14px 16px;
+    border-radius:16px;
+    border:3px solid #FFE0B2;
+    font-size:17px;
+    font-family:inherit;
+    outline:none;
+    transition:border-color .2s;
+    background:#FFFDF6;
+  }
+  input#studentName:focus{border-color:var(--papaya);}
+  .word-preview{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:18px;
+    justify-content:center;
+  }
+  .word-chip{
+    background:#F1FBF6;
+    border:2px solid #CDEFDE;
+    color:var(--leaf-dark);
+    font-size:13px;
+    font-weight:700;
+    padding:6px 12px;
+    border-radius:999px;
+  }
+  .btn{
+    display:block;
+    width:100%;
+    border:none;
+    border-radius:18px;
+    padding:16px 20px;
+    font-size:18px;
+    font-weight:800;
+    font-family:inherit;
+    cursor:pointer;
+    color:#fff;
+    margin-top:22px;
+    box-shadow:0 6px 0 rgba(0,0,0,0.15);
+    transition:transform .08s ease, box-shadow .08s ease;
+    letter-spacing:.3px;
+  }
+  .btn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,0.15);}
+  .btn-primary{background:linear-gradient(180deg,#FF9E5E,var(--papaya));}
+  .btn-hint{background:linear-gradient(180deg,#FFD866,var(--sun)); color:#5b4600; margin-top:14px;}
+  .btn-check{background:linear-gradient(180deg,#4FD1A0,var(--leaf));}
+  .btn-secondary{background:linear-gradient(180deg,#67C9E8,var(--sky));}
+  .btn:disabled{opacity:.45; cursor:not-allowed; box-shadow:0 6px 0 rgba(0,0,0,0.1);}
+  /* ---------- QUIZ HEADER ---------- */
+  .topbar{
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:14px;
+    gap:10px;
+  }
+  .score-pill{
+    background:#fff;
+    border-radius:999px;
+    padding:8px 16px;
+    font-weight:800;
+    font-size:14px;
+    box-shadow:0 4px 0 var(--shadow);
+    color:var(--berry);
+    white-space:nowrap;
+  }
+  .progress-outer{
+    flex:1;
+    height:14px;
+    background:#EFE7D6;
+    border-radius:999px;
+    overflow:hidden;
+    box-shadow:inset 0 2px 4px rgba(0,0,0,0.08);
+  }
+  .progress-inner{
+    height:100%;
+    background:linear-gradient(90deg,var(--sun),var(--papaya));
+    border-radius:999px;
+    transition:width .35s ease;
+    width:0%;
+  }
+  .progress-label{
+    text-align:right;
+    font-size:12px;
+    color:#7a8a8a;
+    margin:4px 2px 12px;
+    font-weight:700;
+  }
+  /* ---------- QUESTION CARD ---------- */
+  .q-meaning{
+    text-align:center;
+    font-size:14px;
+    color:#7a8a8a;
+    font-weight:700;
+    margin-bottom:6px;
+  }
+  .q-word{
+    text-align:center;
+    font-size:44px;
+    font-weight:800;
+    letter-spacing:2px;
+    color:var(--ink);
+    margin:6px 0 22px;
+    word-break:break-word;
+  }
+  .q-word .blank{
+    display:inline-block;
+    min-width:52px;
+    border-bottom:5px solid var(--papaya);
+    color:var(--papaya);
+  }
+  .answer-row{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    margin-bottom:6px;
+  }
+  input#answerInput{
+    width:90px;
+    text-align:center;
+    font-size:30px;
+    font-weight:800;
+    text-transform:uppercase;
+    padding:10px 0;
+    border-radius:16px;
+    border:3px solid #FFE0B2;
+    font-family:inherit;
+    color:var(--papaya);
+    outline:none;
+    background:#FFFDF6;
+  }
+  input#answerInput:focus{border-color:var(--papaya);}
+  .hint-box{
+    display:none;
+    background:#FFF6DE;
+    border:2px dashed var(--sun);
+    border-radius:14px;
+    padding:12px 14px;
+    font-size:14px;
+    color:#6b5900;
+    margin-top:14px;
+    text-align:center;
+    font-weight:700;
+  }
+  .hint-box.show{display:block;}
+  .feedback{
+    display:none;
+    margin-top:18px;
+    border-radius:16px;
+    padding:16px 16px;
+    font-size:15px;
+    font-weight:700;
+    text-align:center;
+    line-height:1.5;
+  }
+  .feedback.correct{
+    display:block;
+    background:#E4F8EE;
+    color:var(--leaf-dark);
+    border:2px solid #9EE4C4;
+  }
+  .feedback.incorrect{
+    display:block;
+    background:#FDEAEC;
+    color:#B5324A;
+    border:2px solid #F4B7C2;
+  }
+  .feedback .big{font-size:19px; display:block; margin-bottom:4px;}
+  .btn-row{
+    display:flex;
+    gap:10px;
+    margin-top:16px;
+  }
+  .btn-row .btn{margin-top:0;flex:1;}
+  .stars{
+    text-align:center;
+    font-size:28px;
+    margin-top:6px;
+    min-height:34px;
+  }
+  /* ---------- RESULT ---------- */
+  .result-emoji{font-size:70px;text-align:center;margin-bottom:6px;}
+  .result-title{text-align:center;font-size:24px;font-weight:800;margin-bottom:18px;}
+  .result-row{
+    display:flex;
+    justify-content:space-between;
+    background:#FBF7EE;
+    border-radius:14px;
+    padding:12px 18px;
+    margin-bottom:10px;
+    font-weight:700;
+  }
+  .result-row .val{color:var(--berry);}
+  .level-msg{
+    text-align:center;
+    font-size:18px;
+    font-weight:800;
+    margin:18px 0 4px;
+    padding:14px;
+    border-radius:16px;
+    background:linear-gradient(135deg,#FFF3D6,#FFE3E3);
+  }
+  footer{
+    margin-top:26px;
+    text-align:center;
+    font-size:13px;
+    color:#93a1a1;
+    font-weight:700;
+    letter-spacing:.3px;
+  }
+  .hidden{display:none !important;}
+  @keyframes pop{
+    0%{transform:scale(0.85);opacity:0;}
+    60%{transform:scale(1.06);opacity:1;}
+    100%{transform:scale(1);}
+  }
+  .card{animation:pop .35s ease;}
+  @keyframes shake{
+    0%,100%{transform:translateX(0);}
+    20%{transform:translateX(-8px);}
+    40%{transform:translateX(8px);}
+    60%{transform:translateX(-6px);}
+    80%{transform:translateX(6px);}
+  }
+  .shake{animation:shake .4s ease;}
+  @keyframes floatUp{
+    0%{transform:translateY(0) scale(1);opacity:1;}
+    100%{transform:translateY(-60px) scale(1.4);opacity:0;}
+  }
+  .float-star{
+    position:absolute;
+    font-size:22px;
+    animation:floatUp 1s ease forwards;
+    pointer-events:none;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .card{animation:none;}
+    .shake{animation:none;}
+    .float-star{animation:none;display:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- ============ START SCREEN ============ -->
+  <section id="screen-start">
+    <div class="badge">เกมฝึกภาษามลายู</div>
+    <h1>เกมฝึกพยัญชนะ<span>ภาษามลายูรูมี</span></h1>
+    <p class="subtitle">Konsonan Bahasa Melayu Rumi — เติมพยัญชนะให้ถูกต้อง</p>
+
+    <div class="card">
+      <div class="start-icon">🐘📚🐈</div>
+      <label class="field-label" for="studentName">ชื่อ-สกุล ผู้เรียน</label>
+      <input type="text" id="studentName" placeholder="พิมพ์ชื่อของเธอที่นี่...">
+
+      <div class="word-preview">
+        <span class="word-chip">Buku</span>
+        <span class="word-chip">Cawan</span>
+        <span class="word-chip">Durian</span>
+        <span class="word-chip">Gajah</span>
+        <span class="word-chip">Sekolah</span>
+      </div>
+
+      <button class="btn btn-primary" id="startBtn">▶️ เริ่มทำแบบฝึกหัด</button>
+    </div>
+  </section>
+
+  <!-- ============ QUIZ SCREEN ============ -->
+  <section id="screen-quiz" class="hidden">
+    <div class="topbar">
+      <div class="progress-outer"><div class="progress-inner" id="progressBar"></div></div>
+      <div class="score-pill" id="scorePill">คะแนน: 0 / 20</div>
+    </div>
+    <div class="progress-label" id="progressLabel">ข้อ 1 / 10</div>
+
+    <div class="card">
+      <div class="q-meaning" id="qMeaning">หมายถึง "หนังสือ"</div>
+      <div class="q-word" id="qWord"><span class="blank">?</span>uku</div>
+
+      <div class="answer-row">
+        <input type="text" id="answerInput" maxlength="1" autocomplete="off" placeholder="?">
+      </div>
+      <div class="stars" id="starsBox"></div>
+
+      <div class="hint-box" id="hintBox"></div>
+
+      <div class="feedback" id="feedbackBox"></div>
+
+      <button class="btn btn-hint" id="hintBtn">💡 คำใบ้</button>
+      <div class="btn-row">
+        <button class="btn btn-check" id="checkBtn">✅ ตรวจคำตอบ</button>
+      </div>
+      <div class="btn-row hidden" id="afterRow">
+        <button class="btn btn-secondary hidden" id="retryBtn">🔁 ลองอีกครั้ง</button>
+        <button class="btn btn-primary hidden" id="nextBtn">➡️ ข้อถัดไป</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESULT SCREEN ============ -->
+  <section id="screen-result" class="hidden">
+    <div class="card">
+      <div class="result-emoji" id="resultEmoji">🎉</div>
+      <div class="result-title">Tahniah! แบบฝึกหัดเสร็จสิ้น</div>
+
+      <div class="result-row"><span>ชื่อผู้เรียน</span><span class="val" id="resName">-</span></div>
+      <div class="result-row"><span>คะแนนที่ได้</span><span class="val" id="resScore">0 / 20</span></div>
+      <div class="result-row"><span>ตอบถูก</span><span class="val" id="resCorrect">0 / 10</span></div>
+
+      <div class="level-msg" id="levelMsg">-</div>
+
+      <button class="btn btn-primary" id="restartBtn">🔄 เล่นอีกครั้ง</button>
+    </div>
+  </section>
+
+  <footer>ออกแบบโดยครูมาร์ ราชภัฏยะลา</footer>
+</div>
+
+<script>
+const QUESTIONS = [
+  { prefix:"", rest:"uku",     answer:"B", word:"Buku",     meaning:"หนังสือ" },
+  { prefix:"", rest:"awan",    answer:"C", word:"Cawan",    meaning:"ถ้วย" },
+  { prefix:"", rest:"urian",   answer:"D", word:"Durian",   meaning:"ทุเรียน" },
+  { prefix:"", rest:"armasi",  answer:"F", word:"Farmasi",  meaning:"ร้านขายยา" },
+  { prefix:"", rest:"ajah",    answer:"G", word:"Gajah",    meaning:"ช้าง" },
+  { prefix:"", rest:"ari",     answer:"H", word:"Hari",     meaning:"วัน" },
+  { prefix:"", rest:"alan",    answer:"J", word:"Jalan",    meaning:"ถนน" },
+  { prefix:"", rest:"ucing",   answer:"K", word:"Kucing",   meaning:"แมว" },
+  { prefix:"", rest:"ata",     answer:"M", word:"Mata",     meaning:"ตา" },
+  { prefix:"", rest:"ekolah",  answer:"S", word:"Sekolah",  meaning:"โรงเรียน" },
+];
+
+let current = 0;
+let score = 0;
+let correctCount = 0;
+let answeredThisQuestion = false;
+let studentName = "";
+
+const screenStart = document.getElementById('screen-start');
+const screenQuiz = document.getElementById('screen-quiz');
+const screenResult = document.getElementById('screen-result');
+
+const startBtn = document.getElementById('startBtn');
+const nameInput = document.getElementById('studentName');
+
+const qMeaning = document.getElementById('qMeaning');
+const qWord = document.getElementById('qWord');
+const answerInput = document.getElementById('answerInput');
+const hintBtn = document.getElementById('hintBtn');
+const hintBox = document.getElementById('hintBox');
+const checkBtn = document.getElementById('checkBtn');
+const feedbackBox = document.getElementById('feedbackBox');
+const afterRow = document.getElementById('afterRow');
+const retryBtn = document.getElementById('retryBtn');
+const nextBtn = document.getElementById('nextBtn');
+const scorePill = document.getElementById('scorePill');
+const progressBar = document.getElementById('progressBar');
+const progressLabel = document.getElementById('progressLabel');
+const starsBox = document.getElementById('starsBox');
+
+const resName = document.getElementById('resName');
+const resScore = document.getElementById('resScore');
+const resCorrect = document.getElementById('resCorrect');
+const levelMsg = document.getElementById('levelMsg');
+const resultEmoji = document.getElementById('resultEmoji');
+const restartBtn = document.getElementById('restartBtn');
+
+startBtn.addEventListener('click', () => {
+  studentName = nameInput.value.trim() || "นักเรียน";
+  screenStart.classList.add('hidden');
+  screenQuiz.classList.remove('hidden');
+  loadQuestion();
+});
+
+function loadQuestion(){
+  const q = QUESTIONS[current];
+  qMeaning.textContent = `หมายถึง "${q.meaning}"`;
+  qWord.innerHTML = `<span class="blank">?</span>${q.rest}`;
+  answerInput.value = "";
+  answerInput.disabled = false;
+  hintBox.classList.remove('show');
+  hintBox.textContent = "";
+  feedbackBox.className = "feedback";
+  feedbackBox.textContent = "";
+  starsBox.textContent = "";
+  afterRow.classList.add('hidden');
+  retryBtn.classList.add('hidden');
+  nextBtn.classList.add('hidden');
+  checkBtn.classList.remove('hidden');
+  checkBtn.disabled = false;
+  answeredThisQuestion = false;
+
+  const pct = (current / QUESTIONS.length) * 100;
+  progressBar.style.width = pct + "%";
+  progressLabel.textContent = `ข้อ ${current + 1} / ${QUESTIONS.length}`;
+  scorePill.textContent = `คะแนน: ${score} / 20`;
+  setTimeout(() => answerInput.focus(), 50);
+}
+
+hintBtn.addEventListener('click', () => {
+  const q = QUESTIONS[current];
+  hintBox.textContent = `💡 คำใบ้: คำนี้หมายถึง "${q.meaning}" และขึ้นต้นด้วยพยัญชนะ ${q.answer}`;
+  hintBox.classList.add('show');
+});
+
+checkBtn.addEventListener('click', checkAnswer);
+answerInput.addEventListener('keydown', (e) => {
+  if(e.key === 'Enter' && !answeredThisQuestion) checkAnswer();
+});
+
+function checkAnswer(){
+  if(answeredThisQuestion) return;
+  const q = QUESTIONS[current];
+  const userAns = answerInput.value.trim().toUpperCase();
+  const card = document.querySelector('#screen-quiz .card');
+
+  answeredThisQuestion = true;
+  answerInput.disabled = true;
+  checkBtn.classList.add('hidden');
+  afterRow.classList.remove('hidden');
+  nextBtn.classList.remove('hidden');
+
+  if(userAns === q.answer){
+    score += 2;
+    correctCount += 1;
+    feedbackBox.className = "feedback correct";
+    feedbackBox.innerHTML = `<span class="big">🟢 Betul!</span>${q.word} ขึ้นต้นด้วยพยัญชนะ ${q.answer} และหมายถึง "${q.meaning}" เก่งมาก!`;
+    starsBox.textContent = "⭐🎉⭐";
+    spawnStars(card);
+  } else {
+    feedbackBox.className = "feedback incorrect";
+    feedbackBox.innerHTML = `<span class="big">🔴 Belum tepat!</span>คำตอบที่ถูกต้องคือ <b>${q.answer}</b> ได้คำว่า ${q.word} หมายถึง "${q.meaning}" ลองจำไว้นะ!`;
+    retryBtn.classList.remove('hidden');
+    card.classList.add('shake');
+    setTimeout(()=>card.classList.remove('shake'), 400);
+  }
+  scorePill.textContent = `คะแนน: ${score} / 20`;
+}
+
+retryBtn.addEventListener('click', () => {
+  answeredThisQuestion = false;
+  answerInput.disabled = false;
+  answerInput.value = "";
+  feedbackBox.className = "feedback";
+  feedbackBox.textContent = "";
+  starsBox.textContent = "";
+  checkBtn.classList.remove('hidden');
+  checkBtn.disabled = false;
+  afterRow.classList.add('hidden');
+  retryBtn.classList.add('hidden');
+  answerInput.focus();
+});
+
+nextBtn.addEventListener('click', () => {
+  current += 1;
+  if(current >= QUESTIONS.length){
+    showResult();
+  } else {
+    loadQuestion();
+  }
+});
+
+function spawnStars(container){
+  for(let i=0;i<5;i++){
+    const s = document.createElement('span');
+    s.className = 'float-star';
+    s.textContent = ['⭐','🎉','✨'][i % 3];
+    s.style.left = (20 + Math.random()*60) + '%';
+    s.style.top = (30 + Math.random()*30) + '%';
+    container.appendChild(s);
+    setTimeout(()=>s.remove(), 1000);
+  }
+}
+
+function showResult(){
+  screenQuiz.classList.add('hidden');
+  screenResult.classList.remove('hidden');
+  progressBar.style.width = "100%";
+
+  resName.textContent = studentName;
+  resScore.textContent = `${score} / 20`;
+  resCorrect.textContent = `${correctCount} / ${QUESTIONS.length}`;
+
+  let msg, emoji;
+  if(score >= 18){ msg = "🌟 Cemerlang! ยอดเยี่ยมมาก"; emoji = "🏆"; }
+  else if(score >= 14){ msg = "👍 Sangat baik! ดีมาก"; emoji = "🎉"; }
+  else if(score >= 10){ msg = "😊 Baik! ทำได้ดี"; emoji = "😊"; }
+  else { msg = "💪 Cuba lagi! พยายามอีกครั้งนะ"; emoji = "💪"; }
+  levelMsg.textContent = msg;
+  resultEmoji.textContent = emoji;
+}
+
+restartBtn.addEventListener('click', () => {
+  current = 0;
+  score = 0;
+  correctCount = 0;
+  screenResult.classList.add('hidden');
+  screenStart.classList.remove('hidden');
+  nameInput.value = "";
+});
+</script>
+
+</body>
+</html>
